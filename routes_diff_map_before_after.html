@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.6.0/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.6.0/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_ae5f016289e073dbe04c0f0d34f2b691 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+            </style>
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_ae5f016289e073dbe04c0f0d34f2b691" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_ae5f016289e073dbe04c0f0d34f2b691 = L.map(
+                "map_ae5f016289e073dbe04c0f0d34f2b691",
+                {
+                    center: [20.0, 0.0],
+                    crs: L.CRS.EPSG3857,
+                    zoom: 2,
+                    zoomControl: true,
+                    preferCanvas: false,
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_cb3d9b6116b70fe7a9f074706508f04f = L.tileLayer(
+                "https://cartodb-basemaps-{s}.global.ssl.fastly.net/light_all/{z}/{x}/{y}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"http://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"http://cartodb.com/attributions\"\u003eCartoDB\u003c/a\u003e, CartoDB \u003ca href =\"http://cartodb.com/attributions\"\u003eattributions\u003c/a\u003e", "detectRetina": false, "maxNativeZoom": 18, "maxZoom": 18, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            ).addTo(map_ae5f016289e073dbe04c0f0d34f2b691);
+        
+    
+            var feature_group_0eb6c2396d98490b052d633f61462e22 = L.featureGroup(
+                {}
+            ).addTo(map_ae5f016289e073dbe04c0f0d34f2b691);
+        
+    
+            var circle_marker_e2f82ffa594931ff2991fb9e3940e093 = L.circleMarker(
+                [20.785600662231445, -76.31510162353516],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_0eb6c2396d98490b052d633f61462e22);
+        
+    
+        var popup_c89dad64e081aa9acf8f8e6bf9da77b9 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_63c48d4547400b577873e620b3e60d4f = $(`<div id="html_63c48d4547400b577873e620b3e60d4f" style="width: 100.0%; height: 100.0%;">Source: Frank Pais International Airport (HOG), Cuba</div>`)[0];
+            popup_c89dad64e081aa9acf8f8e6bf9da77b9.setContent(html_63c48d4547400b577873e620b3e60d4f);
+        
+
+        circle_marker_e2f82ffa594931ff2991fb9e3940e093.bindPopup(popup_c89dad64e081aa9acf8f8e6bf9da77b9)
+        ;
+
+        
+    
+    
+            var circle_marker_edf5b9651b300af3da25b95b2ed0019b = L.circleMarker(
+                [10.8187999725, 106.652000427],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_0eb6c2396d98490b052d633f61462e22);
+        
+    
+        var popup_0193d0ba1d8a27d2261e1bfab9374ecd = L.popup({"maxWidth": "100%"});
+
+        
+            var html_075be73f531125b1c71e160f238ac775 = $(`<div id="html_075be73f531125b1c71e160f238ac775" style="width: 100.0%; height: 100.0%;">Target: Tan Son Nhat International Airport (SGN), Vietnam</div>`)[0];
+            popup_0193d0ba1d8a27d2261e1bfab9374ecd.setContent(html_075be73f531125b1c71e160f238ac775);
+        
+
+        circle_marker_edf5b9651b300af3da25b95b2ed0019b.bindPopup(popup_0193d0ba1d8a27d2261e1bfab9374ecd)
+        ;
+
+        
+    
+    
+            var poly_line_03bed8ce63dad81bfbe2c5bff799ac02 = L.polyline(
+                [[20.785600662231445, -76.31510162353516], [50.033333, 8.570556], [10.8187999725, 106.652000427]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_0eb6c2396d98490b052d633f61462e22);
+        
+    
+            poly_line_03bed8ce63dad81bfbe2c5bff799ac02.bindTooltip(
+                `<div>
+                     Before (L0=2)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_778cb6e643db053d8fef7499dfee7267 = L.polyline(
+                [[20.785600662231445, -76.31510162353516], [43.6772003174, -79.63059997559999], [35.7647018433, 140.386001587], [10.8187999725, 106.652000427]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": "5,5", "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_0eb6c2396d98490b052d633f61462e22);
+        
+    
+            poly_line_778cb6e643db053d8fef7499dfee7267.bindTooltip(
+                `<div>
+                     After (L1=3)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_d198403e90be8dd266724dfd71155b71 = L.marker(
+                [43.6772003174, -79.63059997559999],
+                {}
+            ).addTo(feature_group_0eb6c2396d98490b052d633f61462e22);
+        
+    
+            var icon_b6ef4dc108aa666479418f45d8803369 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_d198403e90be8dd266724dfd71155b71.setIcon(icon_b6ef4dc108aa666479418f45d8803369);
+        
+    
+        var popup_7efbd5ec32eacb71cbd696ff9aa14aa2 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_5c234d5af6ff7e82f04a4d2b65bd380f = $(`<div id="html_5c234d5af6ff7e82f04a4d2b65bd380f" style="width: 100.0%; height: 100.0%;">Intermediate: Lester B. Pearson International Airport (YYZ)</div>`)[0];
+            popup_7efbd5ec32eacb71cbd696ff9aa14aa2.setContent(html_5c234d5af6ff7e82f04a4d2b65bd380f);
+        
+
+        marker_d198403e90be8dd266724dfd71155b71.bindPopup(popup_7efbd5ec32eacb71cbd696ff9aa14aa2)
+        ;
+
+        
+    
+    
+            var marker_b6d8f3455eff00cbda2a120139ec0a93 = L.marker(
+                [50.033333, 8.570556],
+                {}
+            ).addTo(feature_group_0eb6c2396d98490b052d633f61462e22);
+        
+    
+            var icon_417239183dd424514d939bda2d4176ad = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_b6d8f3455eff00cbda2a120139ec0a93.setIcon(icon_417239183dd424514d939bda2d4176ad);
+        
+    
+        var popup_2e87b9476dbf8779183adfb763aa5712 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_04daaf6abb8a97a01d7d14f6d0b533d0 = $(`<div id="html_04daaf6abb8a97a01d7d14f6d0b533d0" style="width: 100.0%; height: 100.0%;">Intermediate: Frankfurt am Main Airport (FRA)</div>`)[0];
+            popup_2e87b9476dbf8779183adfb763aa5712.setContent(html_04daaf6abb8a97a01d7d14f6d0b533d0);
+        
+
+        marker_b6d8f3455eff00cbda2a120139ec0a93.bindPopup(popup_2e87b9476dbf8779183adfb763aa5712)
+        ;
+
+        
+    
+    
+            var marker_4e79b982149422bc4fa685d363707e16 = L.marker(
+                [35.7647018433, 140.386001587],
+                {}
+            ).addTo(feature_group_0eb6c2396d98490b052d633f61462e22);
+        
+    
+            var icon_f30402bb6e1e48cff94498e625fd9fe0 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_4e79b982149422bc4fa685d363707e16.setIcon(icon_f30402bb6e1e48cff94498e625fd9fe0);
+        
+    
+        var popup_8b760b84b459e8cab3a3062d87e3e396 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_6f4a024b0f961cb3cce543f63f47331c = $(`<div id="html_6f4a024b0f961cb3cce543f63f47331c" style="width: 100.0%; height: 100.0%;">Intermediate: Narita International Airport (NRT)</div>`)[0];
+            popup_8b760b84b459e8cab3a3062d87e3e396.setContent(html_6f4a024b0f961cb3cce543f63f47331c);
+        
+
+        marker_4e79b982149422bc4fa685d363707e16.bindPopup(popup_8b760b84b459e8cab3a3062d87e3e396)
+        ;
+
+        
+    
+    
+            var feature_group_5d330c07562bcf9d83efbfafc6577bfc = L.featureGroup(
+                {}
+            ).addTo(map_ae5f016289e073dbe04c0f0d34f2b691);
+        
+    
+            var circle_marker_0709bf3494bc23c63647e8521afe11bc = L.circleMarker(
+                [-4.67434, 55.521801],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_5d330c07562bcf9d83efbfafc6577bfc);
+        
+    
+        var popup_3997835eb702dd4a1f956835cddfa31a = L.popup({"maxWidth": "100%"});
+
+        
+            var html_0a340db6644bb1a039ac8999201911be = $(`<div id="html_0a340db6644bb1a039ac8999201911be" style="width: 100.0%; height: 100.0%;">Source: Seychelles International Airport (SEZ), Seychelles</div>`)[0];
+            popup_3997835eb702dd4a1f956835cddfa31a.setContent(html_0a340db6644bb1a039ac8999201911be);
+        
+
+        circle_marker_0709bf3494bc23c63647e8521afe11bc.bindPopup(popup_3997835eb702dd4a1f956835cddfa31a)
+        ;
+
+        
+    
+    
+            var circle_marker_7634416b773bdcee6ef8022f9e90731c = L.circleMarker(
+                [42.5728, 21.035801],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_5d330c07562bcf9d83efbfafc6577bfc);
+        
+    
+        var popup_8ca2df0362335832fb18f7ee7c342fb8 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_9408f4c11dbbf042aa73bc08166da519 = $(`<div id="html_9408f4c11dbbf042aa73bc08166da519" style="width: 100.0%; height: 100.0%;">Target: Priština International Airport (PRN), Serbia</div>`)[0];
+            popup_8ca2df0362335832fb18f7ee7c342fb8.setContent(html_9408f4c11dbbf042aa73bc08166da519);
+        
+
+        circle_marker_7634416b773bdcee6ef8022f9e90731c.bindPopup(popup_8ca2df0362335832fb18f7ee7c342fb8)
+        ;
+
+        
+    
+    
+            var poly_line_7e9283fd93c768e8eeadb6f37b99b982 = L.polyline(
+                [[-4.67434, 55.521801], [50.033333, 8.570556], [42.5728, 21.035801]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_5d330c07562bcf9d83efbfafc6577bfc);
+        
+    
+            poly_line_7e9283fd93c768e8eeadb6f37b99b982.bindTooltip(
+                `<div>
+                     Before (L0=2)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_38e1f9d079f2a33200ff17c33328dcf6 = L.polyline(
+                [[-4.67434, 55.521801], [-1.31923997402, 36.9277992249], [40.976898, 28.8146], [42.5728, 21.035801]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": "5,5", "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_5d330c07562bcf9d83efbfafc6577bfc);
+        
+    
+            poly_line_38e1f9d079f2a33200ff17c33328dcf6.bindTooltip(
+                `<div>
+                     After (L1=3)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_63b0a10fbe0bb220ab21130af95359ee = L.marker(
+                [-1.31923997402, 36.9277992249],
+                {}
+            ).addTo(feature_group_5d330c07562bcf9d83efbfafc6577bfc);
+        
+    
+            var icon_0303c319ac501f6bafe5853926adc210 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_63b0a10fbe0bb220ab21130af95359ee.setIcon(icon_0303c319ac501f6bafe5853926adc210);
+        
+    
+        var popup_76b6af74fb9c67134b6017e25bae14ed = L.popup({"maxWidth": "100%"});
+
+        
+            var html_41bc7f9be22aa15d91d5f296cc586b4c = $(`<div id="html_41bc7f9be22aa15d91d5f296cc586b4c" style="width: 100.0%; height: 100.0%;">Intermediate: Jomo Kenyatta International Airport (NBO)</div>`)[0];
+            popup_76b6af74fb9c67134b6017e25bae14ed.setContent(html_41bc7f9be22aa15d91d5f296cc586b4c);
+        
+
+        marker_63b0a10fbe0bb220ab21130af95359ee.bindPopup(popup_76b6af74fb9c67134b6017e25bae14ed)
+        ;
+
+        
+    
+    
+            var marker_0be4ae18720680c28d36f2d0b5961e19 = L.marker(
+                [50.033333, 8.570556],
+                {}
+            ).addTo(feature_group_5d330c07562bcf9d83efbfafc6577bfc);
+        
+    
+            var icon_7d89eb6431ddf695d060342372f61e29 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_0be4ae18720680c28d36f2d0b5961e19.setIcon(icon_7d89eb6431ddf695d060342372f61e29);
+        
+    
+        var popup_caf288a225ea536e301b94a8c7dcb106 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_134df35265ac034e3614e3eada2b91ac = $(`<div id="html_134df35265ac034e3614e3eada2b91ac" style="width: 100.0%; height: 100.0%;">Intermediate: Frankfurt am Main Airport (FRA)</div>`)[0];
+            popup_caf288a225ea536e301b94a8c7dcb106.setContent(html_134df35265ac034e3614e3eada2b91ac);
+        
+
+        marker_0be4ae18720680c28d36f2d0b5961e19.bindPopup(popup_caf288a225ea536e301b94a8c7dcb106)
+        ;
+
+        
+    
+    
+            var marker_301e0c5cd1347350492569c594c8740b = L.marker(
+                [40.976898, 28.8146],
+                {}
+            ).addTo(feature_group_5d330c07562bcf9d83efbfafc6577bfc);
+        
+    
+            var icon_0908032dbfea0232d76e6b10e64f2391 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_301e0c5cd1347350492569c594c8740b.setIcon(icon_0908032dbfea0232d76e6b10e64f2391);
+        
+    
+        var popup_1cebc26556b3d8fae52e377f9a9da0f7 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_24b77523974f75cbc0c4659742e57a38 = $(`<div id="html_24b77523974f75cbc0c4659742e57a38" style="width: 100.0%; height: 100.0%;">Intermediate: Atatürk International Airport (ISL)</div>`)[0];
+            popup_1cebc26556b3d8fae52e377f9a9da0f7.setContent(html_24b77523974f75cbc0c4659742e57a38);
+        
+
+        marker_301e0c5cd1347350492569c594c8740b.bindPopup(popup_1cebc26556b3d8fae52e377f9a9da0f7)
+        ;
+
+        
+    
+    
+            var feature_group_57ee9ac64761bfe621c429eefda968cd = L.featureGroup(
+                {}
+            ).addTo(map_ae5f016289e073dbe04c0f0d34f2b691);
+        
+    
+            var circle_marker_0e0b69505717dd8f884931fc69e6fdac = L.circleMarker(
+                [13.0746002197, -59.4925003052],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_57ee9ac64761bfe621c429eefda968cd);
+        
+    
+        var popup_35fb05a2d8bc08bce305682468a6d961 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_048032e942b10ad2555464754a444dce = $(`<div id="html_048032e942b10ad2555464754a444dce" style="width: 100.0%; height: 100.0%;">Source: Sir Grantley Adams International Airport (BGI), Barbados</div>`)[0];
+            popup_35fb05a2d8bc08bce305682468a6d961.setContent(html_048032e942b10ad2555464754a444dce);
+        
+
+        circle_marker_0e0b69505717dd8f884931fc69e6fdac.bindPopup(popup_35fb05a2d8bc08bce305682468a6d961)
+        ;
+
+        
+    
+    
+            var circle_marker_e807ee4a2d0f7fb879de2f444acfd5da = L.circleMarker(
+                [38.8728981018, 1.3731199502899998],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_57ee9ac64761bfe621c429eefda968cd);
+        
+    
+        var popup_4667afe56b6fa054a143c467b173723d = L.popup({"maxWidth": "100%"});
+
+        
+            var html_cac7aecbce79d98186f883bed201db66 = $(`<div id="html_cac7aecbce79d98186f883bed201db66" style="width: 100.0%; height: 100.0%;">Target: Ibiza Airport (IBZ), Spain</div>`)[0];
+            popup_4667afe56b6fa054a143c467b173723d.setContent(html_cac7aecbce79d98186f883bed201db66);
+        
+
+        circle_marker_e807ee4a2d0f7fb879de2f444acfd5da.bindPopup(popup_4667afe56b6fa054a143c467b173723d)
+        ;
+
+        
+    
+    
+            var poly_line_8cf2ff6f9fd7516b21ffd124a4b6ef1b = L.polyline(
+                [[13.0746002197, -59.4925003052], [50.033333, 8.570556], [38.8728981018, 1.3731199502899998]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_57ee9ac64761bfe621c429eefda968cd);
+        
+    
+            poly_line_8cf2ff6f9fd7516b21ffd124a4b6ef1b.bindTooltip(
+                `<div>
+                     Before (L0=2)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_7d26545cf5a2d4919e4c8808df20b230 = L.polyline(
+                [[13.0746002197, -59.4925003052], [53.35369873046875, -2.2749500274658203], [38.8728981018, 1.3731199502899998]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": "5,5", "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_57ee9ac64761bfe621c429eefda968cd);
+        
+    
+            poly_line_7d26545cf5a2d4919e4c8808df20b230.bindTooltip(
+                `<div>
+                     After (L1=2)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_8227169f2b48775038c9572783a7b333 = L.marker(
+                [50.033333, 8.570556],
+                {}
+            ).addTo(feature_group_57ee9ac64761bfe621c429eefda968cd);
+        
+    
+            var icon_36a5820ae66d849cc6f080696a56e57f = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_8227169f2b48775038c9572783a7b333.setIcon(icon_36a5820ae66d849cc6f080696a56e57f);
+        
+    
+        var popup_99af366576dcfb83f49655f0536dff06 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_4bde50df11d31a8565e56add212d7c5a = $(`<div id="html_4bde50df11d31a8565e56add212d7c5a" style="width: 100.0%; height: 100.0%;">Intermediate: Frankfurt am Main Airport (FRA)</div>`)[0];
+            popup_99af366576dcfb83f49655f0536dff06.setContent(html_4bde50df11d31a8565e56add212d7c5a);
+        
+
+        marker_8227169f2b48775038c9572783a7b333.bindPopup(popup_99af366576dcfb83f49655f0536dff06)
+        ;
+
+        
+    
+    
+            var marker_b926d66face332378c86083292530441 = L.marker(
+                [53.35369873046875, -2.2749500274658203],
+                {}
+            ).addTo(feature_group_57ee9ac64761bfe621c429eefda968cd);
+        
+    
+            var icon_d48f8defb940ce8501344a187fbdbc5e = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_b926d66face332378c86083292530441.setIcon(icon_d48f8defb940ce8501344a187fbdbc5e);
+        
+    
+        var popup_ededbda3e36dcc3a2d250b94e54d145a = L.popup({"maxWidth": "100%"});
+
+        
+            var html_01983239bea69547e86319c7b31dc82f = $(`<div id="html_01983239bea69547e86319c7b31dc82f" style="width: 100.0%; height: 100.0%;">Intermediate: Manchester Airport (MAN)</div>`)[0];
+            popup_ededbda3e36dcc3a2d250b94e54d145a.setContent(html_01983239bea69547e86319c7b31dc82f);
+        
+
+        marker_b926d66face332378c86083292530441.bindPopup(popup_ededbda3e36dcc3a2d250b94e54d145a)
+        ;
+
+        
+    
+    
+            var feature_group_36ba55ef182b9e76f6cd5969f4c475b7 = L.featureGroup(
+                {}
+            ).addTo(map_ae5f016289e073dbe04c0f0d34f2b691);
+        
+    
+            var circle_marker_0c0afdef558693b84c669087a605a36d = L.circleMarker(
+                [1.35019, 103.994003],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_36ba55ef182b9e76f6cd5969f4c475b7);
+        
+    
+        var popup_36b158a579487977ac2692911e20be74 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_08c22de5311079c067806b7bfb62d502 = $(`<div id="html_08c22de5311079c067806b7bfb62d502" style="width: 100.0%; height: 100.0%;">Source: Singapore Changi Airport (SIN), Singapore</div>`)[0];
+            popup_36b158a579487977ac2692911e20be74.setContent(html_08c22de5311079c067806b7bfb62d502);
+        
+
+        circle_marker_0c0afdef558693b84c669087a605a36d.bindPopup(popup_36b158a579487977ac2692911e20be74)
+        ;
+
+        
+    
+    
+            var circle_marker_f5626ba1b211971acb76013820856c42 = L.circleMarker(
+                [44.89350128173828, 13.922200202941896],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_36ba55ef182b9e76f6cd5969f4c475b7);
+        
+    
+        var popup_ea10c5c32a33b80c7c3b05de32d91edb = L.popup({"maxWidth": "100%"});
+
+        
+            var html_c656aca4e078363deac9394eb77cf418 = $(`<div id="html_c656aca4e078363deac9394eb77cf418" style="width: 100.0%; height: 100.0%;">Target: Pula Airport (PUY), Croatia</div>`)[0];
+            popup_ea10c5c32a33b80c7c3b05de32d91edb.setContent(html_c656aca4e078363deac9394eb77cf418);
+        
+
+        circle_marker_f5626ba1b211971acb76013820856c42.bindPopup(popup_ea10c5c32a33b80c7c3b05de32d91edb)
+        ;
+
+        
+    
+    
+            var poly_line_aa00a21332cc0a7b93492a988fe8b547 = L.polyline(
+                [[1.35019, 103.994003], [50.033333, 8.570556], [44.89350128173828, 13.922200202941896]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_36ba55ef182b9e76f6cd5969f4c475b7);
+        
+    
+            poly_line_aa00a21332cc0a7b93492a988fe8b547.bindTooltip(
+                `<div>
+                     Before (L0=2)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_217ad1d22eeed25e715d61c3e42e0f21 = L.polyline(
+                [[1.35019, 103.994003], [55.40879821777344, 37.90629959106445], [44.89350128173828, 13.922200202941896]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": "5,5", "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_36ba55ef182b9e76f6cd5969f4c475b7);
+        
+    
+            poly_line_217ad1d22eeed25e715d61c3e42e0f21.bindTooltip(
+                `<div>
+                     After (L1=2)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_a06970c186743234f65781cdb2b4e30e = L.marker(
+                [50.033333, 8.570556],
+                {}
+            ).addTo(feature_group_36ba55ef182b9e76f6cd5969f4c475b7);
+        
+    
+            var icon_404280b5bb8d7014d1c1a2c683522b86 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_a06970c186743234f65781cdb2b4e30e.setIcon(icon_404280b5bb8d7014d1c1a2c683522b86);
+        
+    
+        var popup_3223af8fd7f7194c2ff4cdf5ff0cc402 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_0e8f96ac535c89efe6ac323f24d9ae99 = $(`<div id="html_0e8f96ac535c89efe6ac323f24d9ae99" style="width: 100.0%; height: 100.0%;">Intermediate: Frankfurt am Main Airport (FRA)</div>`)[0];
+            popup_3223af8fd7f7194c2ff4cdf5ff0cc402.setContent(html_0e8f96ac535c89efe6ac323f24d9ae99);
+        
+
+        marker_a06970c186743234f65781cdb2b4e30e.bindPopup(popup_3223af8fd7f7194c2ff4cdf5ff0cc402)
+        ;
+
+        
+    
+    
+            var marker_4e8f3030739f592230b37add888b8574 = L.marker(
+                [55.40879821777344, 37.90629959106445],
+                {}
+            ).addTo(feature_group_36ba55ef182b9e76f6cd5969f4c475b7);
+        
+    
+            var icon_c210cd0ddc65d49a5c06e56cfa34e6e6 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_4e8f3030739f592230b37add888b8574.setIcon(icon_c210cd0ddc65d49a5c06e56cfa34e6e6);
+        
+    
+        var popup_585cdc409524f8b6d18e88e8942a693b = L.popup({"maxWidth": "100%"});
+
+        
+            var html_5df7c9391c3052074757adde447d16c5 = $(`<div id="html_5df7c9391c3052074757adde447d16c5" style="width: 100.0%; height: 100.0%;">Intermediate: Domodedovo International Airport (DME)</div>`)[0];
+            popup_585cdc409524f8b6d18e88e8942a693b.setContent(html_5df7c9391c3052074757adde447d16c5);
+        
+
+        marker_4e8f3030739f592230b37add888b8574.bindPopup(popup_585cdc409524f8b6d18e88e8942a693b)
+        ;
+
+        
+    
+    
+            var feature_group_e11788e94c02b493067c55b80cb35e87 = L.featureGroup(
+                {}
+            ).addTo(map_ae5f016289e073dbe04c0f0d34f2b691);
+        
+    
+            var circle_marker_e75de19b2da636905c0c17a96f7712bb = L.circleMarker(
+                [-12.9086112976, -38.3224983215],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e11788e94c02b493067c55b80cb35e87);
+        
+    
+        var popup_96f88ddaf070b7af8c83447ea1ee31ec = L.popup({"maxWidth": "100%"});
+
+        
+            var html_65b034a014b903dc7c98a9d8288a3aec = $(`<div id="html_65b034a014b903dc7c98a9d8288a3aec" style="width: 100.0%; height: 100.0%;">Source: Deputado Luiz Eduardo Magalhães International Airport (SSA), Brazil</div>`)[0];
+            popup_96f88ddaf070b7af8c83447ea1ee31ec.setContent(html_65b034a014b903dc7c98a9d8288a3aec);
+        
+
+        circle_marker_e75de19b2da636905c0c17a96f7712bb.bindPopup(popup_96f88ddaf070b7af8c83447ea1ee31ec)
+        ;
+
+        
+    
+    
+            var circle_marker_1ee64d772dd22bc51727d5ad9c85ed46 = L.circleMarker(
+                [43.810001, 11.2051],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e11788e94c02b493067c55b80cb35e87);
+        
+    
+        var popup_71d0aaae130e352b668d454de5e00201 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_7fe2de7174c51ee606a5dc1ee09fac6f = $(`<div id="html_7fe2de7174c51ee606a5dc1ee09fac6f" style="width: 100.0%; height: 100.0%;">Target: Peretola Airport (FLR), Italy</div>`)[0];
+            popup_71d0aaae130e352b668d454de5e00201.setContent(html_7fe2de7174c51ee606a5dc1ee09fac6f);
+        
+
+        circle_marker_1ee64d772dd22bc51727d5ad9c85ed46.bindPopup(popup_71d0aaae130e352b668d454de5e00201)
+        ;
+
+        
+    
+    
+            var poly_line_963fd89c45d8c54aa8cb9caf94687a23 = L.polyline(
+                [[-12.9086112976, -38.3224983215], [50.033333, 8.570556], [43.810001, 11.2051]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e11788e94c02b493067c55b80cb35e87);
+        
+    
+            poly_line_963fd89c45d8c54aa8cb9caf94687a23.bindTooltip(
+                `<div>
+                     Before (L0=2)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_5d53d4ff87032067237c9680bda4eafb = L.polyline(
+                [[-12.9086112976, -38.3224983215], [40.471926, -3.56264], [43.810001, 11.2051]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": "5,5", "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e11788e94c02b493067c55b80cb35e87);
+        
+    
+            poly_line_5d53d4ff87032067237c9680bda4eafb.bindTooltip(
+                `<div>
+                     After (L1=2)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_277dc92f387fff2d87e4def1a826c875 = L.marker(
+                [50.033333, 8.570556],
+                {}
+            ).addTo(feature_group_e11788e94c02b493067c55b80cb35e87);
+        
+    
+            var icon_1c1a2e5e9f75b3396fc37a3b04df9e8d = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_277dc92f387fff2d87e4def1a826c875.setIcon(icon_1c1a2e5e9f75b3396fc37a3b04df9e8d);
+        
+    
+        var popup_c37e38c0966cd9ee9f7c48ba02368069 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_e577ebfdafdec6e9ca97f6378fea3154 = $(`<div id="html_e577ebfdafdec6e9ca97f6378fea3154" style="width: 100.0%; height: 100.0%;">Intermediate: Frankfurt am Main Airport (FRA)</div>`)[0];
+            popup_c37e38c0966cd9ee9f7c48ba02368069.setContent(html_e577ebfdafdec6e9ca97f6378fea3154);
+        
+
+        marker_277dc92f387fff2d87e4def1a826c875.bindPopup(popup_c37e38c0966cd9ee9f7c48ba02368069)
+        ;
+
+        
+    
+    
+            var marker_fd3e126e647aef8ecedb65c09b58bfcf = L.marker(
+                [40.471926, -3.56264],
+                {}
+            ).addTo(feature_group_e11788e94c02b493067c55b80cb35e87);
+        
+    
+            var icon_4341fa2606f1a4e4318c8f140e40b5de = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_fd3e126e647aef8ecedb65c09b58bfcf.setIcon(icon_4341fa2606f1a4e4318c8f140e40b5de);
+        
+    
+        var popup_3f8ecab9d2acae82834e133e549111c2 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_17903fb83fbf0de3ab8581c2b009d527 = $(`<div id="html_17903fb83fbf0de3ab8581c2b009d527" style="width: 100.0%; height: 100.0%;">Intermediate: Adolfo Suárez Madrid–Barajas Airport (MAD)</div>`)[0];
+            popup_3f8ecab9d2acae82834e133e549111c2.setContent(html_17903fb83fbf0de3ab8581c2b009d527);
+        
+
+        marker_fd3e126e647aef8ecedb65c09b58bfcf.bindPopup(popup_3f8ecab9d2acae82834e133e549111c2)
+        ;
+
+        
+    
+    
+            var layer_control_889f65acdc5e3a80534a1cef67c194f7 = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_cb3d9b6116b70fe7a9f074706508f04f,
+                },
+                overlays :  {
+                    "Example 1: HOG\u2192SGN" : feature_group_0eb6c2396d98490b052d633f61462e22,
+                    "Example 2: SEZ\u2192PRN" : feature_group_5d330c07562bcf9d83efbfafc6577bfc,
+                    "Example 3: BGI\u2192IBZ" : feature_group_57ee9ac64761bfe621c429eefda968cd,
+                    "Example 4: SIN\u2192PUY" : feature_group_36ba55ef182b9e76f6cd5969f4c475b7,
+                    "Example 5: SSA\u2192FLR" : feature_group_e11788e94c02b493067c55b80cb35e87,
+                },
+            };
+            L.control.layers(
+                layer_control_889f65acdc5e3a80534a1cef67c194f7.base_layers,
+                layer_control_889f65acdc5e3a80534a1cef67c194f7.overlays,
+                {"autoZIndex": true, "collapsed": false, "position": "topright"}
+            ).addTo(map_ae5f016289e073dbe04c0f0d34f2b691);
+        
+</script>
+</html>

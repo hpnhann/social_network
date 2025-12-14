@@ -1,0 +1,164 @@
+BÁO CÁO KỸ THUẬT MỞ RỘNG: PHÂN TÍCH ĐỘ BỀN VỮNG VÀ TỐI ƯU HÓA CẤU TRÚC MẠNG LƯỚI HÀNG KHÔNG TOÀN CẦU (ADVANCED AIRLINE ROBUSTNESS)
+1. Tổng quan và Phạm vi Nghiên cứu Điều chỉnh
+Dựa trên nền tảng của báo cáo kỹ thuật ban đầu về "Airline Robustness" 1, nghiên cứu này được mở rộng toàn diện nhằm đáp ứng các yêu cầu khắt khe về độ chính xác mô hình hóa và tính minh bạch trong phân tích khoa học dữ liệu. Trong giai đoạn trước, nhóm nghiên cứu đã tiếp cận Mạng lưới Viễn thông Hàng không (ATN) dưới dạng một đồ thị vô hướng tĩnh (static undirected graph). Mặc dù cách tiếp cận này cung cấp cái nhìn tổng quan về tính liên thông của các cụm lớn (LCC), nó đã đơn giản hóa quá mức bản chất vận hành thực tế của ngành hàng không: tính bất đối xứng của các chuyến bay, sự phân cực giữa các tuyến bay quốc tế và nội địa, và khả năng thích ứng động của mạng lưới thông qua việc bổ sung tuyến mới.
+Báo cáo mở rộng này, được xây dựng dựa trên phản hồi trực tiếp từ giảng viên hướng dẫn ("Directed, metrics: reason, formula, routes diff before/after, remove/add routes, transparency, international/internal"), chuyển dịch trọng tâm từ việc chỉ "đánh giá thiệt hại" sang "phân tích cơ chế và đề xuất giải pháp hồi phục". Chúng tôi tái định nghĩa không gian bài toán từ đồ thị vô hướng sang đồ thị có hướng (Directed Graph - DiGraph), tích hợp các chỉ số đo lường phức tạp với công thức toán học tường minh, và triển khai các kịch bản mô phỏng hai chiều: tấn công (loại bỏ nút/cạnh) và phòng thủ (thêm cạnh). Đặc biệt, sự phân tách rạch ròi giữa mạng lưới "Quốc tế" (International) và "Nội địa" (Internal) sẽ đóng vai trò là lăng kính mới để đánh giá rủi ro địa chính trị và cấu trúc vận tải.
+Mục tiêu tối thượng của báo cáo này không chỉ là trả lời câu hỏi "Mạng lưới sẽ sụp đổ như thế nào?" mà còn là "Làm thế nào để tái cấu trúc mạng lưới một cách minh bạch và hiệu quả nhất trước và sau sự cố?".
+2. Cơ sở Lý thuyết và Minh bạch hóa Chỉ số (Metrics Transparency)
+Một trong những yêu cầu cốt lõi là tính minh bạch ("transparency") trong việc lựa chọn và tính toán các chỉ số ("metrics: reason, formula"). Việc chuyển đổi từ mô hình vô hướng sang có hướng đòi hỏi sự tái thiết lập toàn bộ hệ thống đo lường. Dưới đây là hệ thống các chỉ số được sử dụng, kèm theo lý do lựa chọn và công thức toán học chính xác.
+2.1. Chuyển đổi sang Mô hình Đồ thị Có hướng (Directed Topology)
+Trong thực tế vận hành hàng không, một đường bay từ sân bay A đến sân bay B không đảm bảo sự tồn tại hoặc tần suất tương đương của đường bay từ B về A. Gió ngược chiều, chính sách bầu trời mở (Open Skies), và nhu cầu thị trường tạo ra sự bất đối xứng triệt để.
+Định nghĩa: Mạng lưới ATN được mô hình hóa là một đồ thị có hướng $G = (V, A)$, trong đó $V$ là tập hợp các sân bay và $A$ là tập hợp các cung (arcs) thể hiện các chuyến bay một chiều.
+2.1.1. Bậc Vào và Bậc Ra (In-Degree & Out-Degree)
+Lý do lựa chọn (Reason): Trong mô hình vô hướng cũ, Degree Centrality gộp chung khả năng "nhận" và "gửi" chuyến bay. Trong mô hình có hướng, chúng ta cần phân biệt giữa các "Trung tâm Gom khách" (Hubs - high Out-Degree) và các "Điểm đến Tiêu thụ" (Sinks - high In-Degree). Một sân bay có thể rất quan trọng để đưa hành khách đến (ví dụ: các điểm du lịch đảo) nhưng lại có ít chuyến bay nối tiếp đi nơi khác, tạo ra các "bẫy" hành khách khi sự cố xảy ra.
+Công thức (Formula):
+Với ma trận kề $A_{ij} = 1$ nếu có chuyến bay $i \to j$, ngược lại là 0:
+
+$$k_{in}(i) = \sum_{j=1}^{N} A_{ji}$$
+$$k_{out}(i) = \sum_{j=1}^{N} A_{ij}$$
+Sự chênh lệch $\Delta k = k_{in} - k_{out}$ sẽ cho thấy mức độ mất cân bằng dòng chảy tại mỗi nút.
+2.1.2. Trung tâm Giữa Có hướng (Directed Betweenness Centrality)
+Lý do lựa chọn (Reason): Đây là chỉ số quan trọng nhất để xác định "nút thắt cổ chai" (bottlenecks). Trong báo cáo trước 1, Betweenness là chỉ số dự báo sụp đổ tốt nhất. Tuy nhiên, việc tính toán trên đồ thị vô hướng đã bỏ qua hướng di chuyển. Một sân bay có thể là cầu nối quan trọng cho luồng khách từ Châu Á sang Âu, nhưng không phải chiều ngược lại. Tính toán có hướng phản ánh chính xác các lộ trình thực tế mà hành khách phải tuân thủ.
+Công thức (Formula):
+
+$$C_B(v) = \sum_{s \neq v \neq t \in V} \frac{\sigma_{st}(v)}{\sigma_{st}}$$
+
+Trong đó:
+$\sigma_{st}$ là tổng số đường đi ngắn nhất (shortest paths) từ nguồn $s$ đến đích $t$.
+$\sigma_{st}(v)$ là số lượng các đường đi ngắn nhất đó có đi qua nút $v$.
+Lưu ý: Trong đồ thị có hướng, đường đi từ $s \to t$ hoàn toàn khác $t \to s$, do đó không gian tính toán tăng lên gấp đôi so với vô hướng.
+2.1.3. Hiệu suất Toàn cầu (Global Efficiency)
+Lý do lựa chọn (Reason): Để đo lường "routes diff" và hiệu năng mạng lưới một cách minh bạch, Đường kính (Diameter) của LCC là không đủ vì nó chỉ đo khoảng cách cực đại và thường biến động bất thường khi mạng bị phân mảnh. Hiệu suất toàn cầu (Efficiency) đo lường tốc độ truyền tải thông tin trung bình, và quan trọng nhất, nó xử lý tốt các trường hợp đồ thị bị ngắt kết nối (khoảng cách là vô cực), mang lại một cái nhìn mượt mà hơn về sự suy thoái.
+Công thức (Formula):
+
+$$E = \frac{1}{N(N-1)} \sum_{i \neq j \in V} \frac{1}{d_{ij}}$$
+
+Trong đó $d_{ij}$ là độ dài đường đi ngắn nhất từ $i$ đến $j$. Nếu không có đường đi, $d_{ij} = \infty$ và $\frac{1}{d_{ij}} = 0$.
+2.2. Phân loại Tuyến: Quốc tế và Nội địa (International vs. Internal)
+Phản hồi yêu cầu phân tích "international/internal" đòi hỏi việc gán nhãn dữ liệu (metadata labeling) ở cấp độ cạnh (edge level).
+Phương pháp: Sử dụng dữ liệu quốc gia (Country) từ tập dữ liệu airports.dat.1
+Định nghĩa Cạnh:
+Cạnh Nội địa ($E_{dom}$): $e_{uv} \in E_{dom} \iff Country(u) == Country(v)$.
+Cạnh Quốc tế ($E_{int}$): $e_{uv} \in E_{int} \iff Country(u) \neq Country(v)$.
+Chỉ số Tỷ lệ Hội nhập (Integration Ratio - IR):
+
+$$IR(v) = \frac{k_{total}^{int}(v)}{k_{total}^{dom}(v) + k_{total}^{int}(v)}$$
+
+Chỉ số này giúp phân loại sân bay thành các nhóm: "Cổng Quốc tế" (International Gateways - IR cao) và "Hub Nội địa" (Domestic Anchors - IR thấp). Sự sụp đổ của hai nhóm này sẽ dẫn đến các hệ quả topo học hoàn toàn khác nhau.
+3. Phương pháp Phân tích Động: Routes Diff và Remove/Add Strategy
+Phần này giải quyết yêu cầu về "routes diff before/after" và cơ chế "remove/add routes". Thay vì chỉ quan sát trạng thái tĩnh, chúng ta quan sát đạo hàm của sự thay đổi cấu trúc.
+3.1. Phân tích Sai biệt Lộ trình (Routes Diff Analysis)
+Khi một sự cố xảy ra (ví dụ: sân bay Frankfurt bị đóng cửa), hành khách không biến mất; họ phải tìm lộ trình thay thế. "Routes Diff" đo lường sự thay đổi trong cấu trúc đường đi này.
+Quy trình phân tích:
+Thiết lập tập mẫu: Chọn ngẫu nhiên $P$ cặp đỉnh $(s, t)$ nằm trong các khu vực địa lý khác nhau.
+Trạng thái T0 (Before): Tính đường đi ngắn nhất $Path_0 = [s, v_1, v_2,..., t]$ và độ dài $L_0$.
+Tác động: Loại bỏ nút mục tiêu (ví dụ: top 1 Hub).
+Trạng thái T1 (After): Tính lại đường đi ngắn nhất mới $Path_1 = [s, u_1, u_2,..., u_k, t]$ và độ dài $L_1$.
+Các chỉ số đo lường sự sai biệt:
+Độ trễ gia tăng (Latency Delta): $\Delta L = L_1 - L_0$. Nếu $\Delta L > 0$, hành khách phải bay nhiều chặng hơn.
+Độ lệch quỹ đạo (Trajectory Deviation): Đo bằng khoảng cách Jaccard giữa tập các nút trong $Path_0$ và $Path_1$. Điều này cho thấy luồng di chuyển đã bị đẩy sang các khu vực địa lý nào khác (ví dụ: thay vì bay qua Châu Âu, phải bay vòng qua Trung Đông).
+3.2. Chiến lược Remove/Add Routes
+Nghiên cứu trước chỉ tập trung vào "Remove Nodes".1 Để đáp ứng yêu cầu mới, chúng ta mở rộng sang hai chiều kích:
+Remove Routes (Tấn công cạnh): Thay vì xóa cả sân bay, ta chỉ xóa các đường bay cụ thể (ví dụ: đóng cửa đường bay xuyên Đại Tây Dương). Điều này mô phỏng các lệnh cấm bay chính trị hoặc thiên tai khu vực.
+Add Routes (Chiến lược Phòng thủ/Tối ưu hóa): Sau khi mạng lưới bị tổn thương, làm thế nào để khôi phục hiệu suất nhanh nhất bằng cách thêm số lượng cạnh tối thiểu?
+Thuật toán Đề xuất Thêm Tuyến (Optimization Heuristics):
+Chiến lược A - Cầu nối Toàn cục (Global Bridging): Xác định các cặp nút $(u, v)$ có khoảng cách $d_{uv}$ lớn nhất trong mạng lưới hiện tại và thêm cạnh trực tiếp $u \to v$. Chiến lược này nhằm giảm Đường kính (Diameter).
+Chiến lược B - Tam giác hóa Cục bộ (Local Triangulation): Nếu $u \to w$ và $w \to v$ tồn tại, thêm $u \to v$. Chiến lược này tăng tính dự phòng cục bộ (Local Clustering Coefficient).
+Việc so sánh hiệu quả hồi phục của Chiến lược A và B sẽ trả lời câu hỏi về cách phân bổ ngân sách tối ưu cho hạ tầng hàng không.
+4. Kế hoạch Thực hiện và Phân công Nhiệm vụ (Task Allocation)
+Để triển khai khối lượng công việc kỹ thuật lớn và phức tạp này, nhóm nghiên cứu gồm 3 thành viên sẽ được phân chia nhiệm vụ chuyên biệt hóa cao độ. Sự phân công dựa trên luồng dữ liệu: từ Xử lý Dữ liệu thô $\to$ Thuật toán & Mô phỏng $\to$ Phân tích & Trực quan hóa.
+Bảng Phân công Nhiệm vụ Chi tiết
+Thành viên
+Vai trò Chuyên môn
+Nhiệm vụ Cụ thể & Đầu ra Yêu cầu
+Công cụ & Kỹ thuật
+Hồ Phúc Nhân (22520995)
+Kỹ sư Dữ liệu & Kiến trúc Đồ thị (Data Architect)
+1. Xây dựng Đồ thị Có hướng:
+
+- Chuyển đổi mã nguồn từ nx.Graph sang nx.DiGraph.
+
+- Xử lý dữ liệu chuyến bay một chiều.
+
+2. Phân loại Metadata Quốc tế/Nội địa:
+
+- Mapping mã quốc gia cho từng node.
+
+- Tạo hàm classify_edge(u, v) để gắn nhãn internal hoặc international.
+
+3. Tiền xử lý Dữ liệu Routes Diff:
+
+- Tạo tập dữ liệu các cặp thành phố mẫu (Sample Pairs) để chạy so sánh lộ trình.
+
+4. Tối ưu hóa Bộ nhớ:
+
+- Đảm bảo cấu trúc dữ liệu xử lý được ma trận kề cho ~3,321 nút mà không tràn bộ nhớ.
+Python, Pandas, NetworkX (Data Structure), Geopy
+Hồng Bảo Ngọc (22520953)
+Chuyên gia Thuật toán & Mô phỏng (Simulation Specialist)
+1. Cài đặt Thuật toán Lõi (Core Algo):
+
+- Viết lại thuật toán Betweenness Centrality cho đồ thị có hướng (sử dụng Brandes' algo).
+
+- Cài đặt thuật toán Global Efficiency.
+
+2. Thực thi Kịch bản Remove/Add:
+
+- Code vòng lặp mô phỏng tấn công (Remove nodes/edges theo thứ tự rank).
+
+- Code thuật toán "Hồi phục" (Add routes theo chiến lược Heuristic).
+
+3. Tính toán Metric Động:
+
+- Chạy mô phỏng trên máy trạm, ghi log kết quả $E, Diameter, LCC$ tại mỗi bước $f$.
+Python, NetworkX (Algorithms), Multiprocessing (Parallel computing)
+Lê Hoàng Quân (22521179)
+Chuyên gia Phân tích & Trực quan hóa (Visual Analytics Lead)
+1. Trực quan hóa "Routes Diff":
+
+- Vẽ biểu đồ so sánh đường đi trước/sau trên bản đồ thế giới (Basemap/Folium).
+
+- Biểu đồ phân phối $\Delta L$ (Histogram).
+
+2. Phân tích So sánh Int/Internal:
+
+- Vẽ biểu đồ Robustness Curve riêng biệt cho mạng nội địa vs quốc tế.
+
+- Viết báo cáo giải thích ý nghĩa ("Reason") và minh bạch hóa công thức.
+
+3. Tổng hợp Báo cáo:
+
+- Kết nối các kết quả định lượng thành câu chuyện (narrative) về độ bền vững.
+Matplotlib, Seaborn, Folium, LaTeX (cho công thức)
+
+5. Triển khai Chi tiết các Phương pháp Phân tích
+Phần này đi sâu vào chi tiết kỹ thuật của từng phương pháp đã đề xuất, đảm bảo đáp ứng yêu cầu "triển khai sâu hơn nhiều phương pháp" của giảng viên.
+5.1. Phân tích Cấu trúc Liên thông Mạnh (Strongly Connected Components - SCC)
+Trong đồ thị có hướng, khái niệm LCC (Largest Connected Component) được thay thế bằng LSCC (Largest Strongly Connected Component).
+Vấn đề: Một cuộc tấn công vào các nút trung gian (Hubs) có thể không làm ngắt kết nối vật lý của đồ thị (Weakly Connected) nhưng lại phá vỡ khả năng quay trở lại điểm xuất phát. Ví dụ, hành khách có thể bay từ A đến B nhưng không thể tìm đường bay từ B về A do các chuyến bay chiều về bị điều hướng qua một Hub đã bị loại bỏ.
+Phương pháp: Tại mỗi bước loại bỏ nút (remove node step), chúng tôi sẽ tính toán kích thước tương đối của LSCC ($S_{SCC}$) và so sánh nó với kích thước của LWCC (Largest Weakly Connected Component - $S_{WCC}$).
+Dự đoán: Đường cong sụp đổ của $S_{SCC}$ sẽ dốc hơn nhiều so với $S_{WCC}$. Khoảng cách giữa hai đường cong này ($\Delta S = S_{WCC} - S_{SCC}$) chính là "Vùng Rủi ro Bất đối xứng" (Zone of Asymmetric Risk) - nơi mà mạng lưới trông có vẻ kết nối nhưng thực chất đã mất khả năng lưu thông hai chiều.
+5.2. Phân tích "Routes Diff" thông qua Ma trận Khoảng cách
+Để thực hiện yêu cầu "routes diff", chúng tôi không chỉ xem xét các cặp đơn lẻ mà xem xét sự biến đổi của toàn bộ Ma trận Khoảng cách (Distance Matrix $D$).
+Giả sử $D^{(0)}$ là ma trận khoảng cách ban đầu và $D^{(k)}$ là ma trận sau khi loại bỏ $k$ nút. Chúng ta định nghĩa chỉ số Sự căng thẳng định tuyến (Routing Stress - RS):
+
+$$RS(k) = \frac{1}{|P|} \sum_{(s,t) \in P} (d^{(k)}_{st} - d^{(0)}_{st})$$
+Trong đó $P$ là tập hợp các cặp đỉnh vẫn còn liên thông. Nếu $RS(k)$ tăng đột biến, điều đó có nghĩa là mặc dù mạng lưới vẫn kết nối, nhưng chi phí di chuyển (số chặng bay) đã tăng cao đến mức không thể chấp nhận được về mặt kinh tế. Đây là một chỉ số "ẩn" mà các phân tích trước đây về kích thước LCC thường bỏ qua.
+5.3. Thí nghiệm So sánh Quốc tế và Nội địa (International vs. Internal Experiment)
+Chúng tôi sẽ thiết kế một kịch bản tấn công đặc biệt để kiểm chứng giả thuyết về vai trò của các đường bay quốc tế.
+Kịch bản 1 - Tấn công Hub Nội địa: Loại bỏ các nút có $Degree_{dom}$ cao nhất (ví dụ: các sân bay lớn của Mỹ hoặc Trung Quốc chủ yếu phục vụ nội địa).
+Kịch bản 2 - Tấn công Cầu nối Quốc tế: Loại bỏ các nút có $Betweenness_{int}$ cao nhất (ví dụ: Dubai, Singapore, London Heathrow).
+Phân tích kết quả: Chúng tôi sẽ so sánh tác động của hai kịch bản này lên Đường kính của Mạng lưới (Network Diameter).
+Giả thuyết: Việc loại bỏ Hub Nội địa sẽ làm giảm kích thước LCC nhanh chóng (mất nhiều nút) nhưng ít ảnh hưởng đến Đường kính toàn cầu. Ngược lại, loại bỏ Cầu nối Quốc tế có thể không làm giảm nhiều kích thước LCC (các cụm nội địa vẫn nguyên vẹn) nhưng sẽ làm Đường kính tăng vọt hoặc làm phân rã mạng lưới thành các "hòn đảo" quốc gia cô lập. Điều này chứng minh rằng tính toàn vẹn của toàn cầu hóa phụ thuộc vào một số ít các siêu cầu nối (hyper-bridges).
+5.4. Mô phỏng Chiến lược Thêm Tuyến (Add Routes Strategy)
+Đây là bước phân tích mang tính xây dựng (constructive analysis).
+Quy trình:
+Thực hiện tấn công mạng lưới cho đến khi Hiệu suất ($E$) giảm xuống còn 50% ($E_{50}$).
+Kích hoạt quy trình "Hồi phục". Tại mỗi bước, thêm 1 cạnh mới vào đồ thị theo các chiến lược đã nêu ở mục 3.2.
+Ghi nhận tốc độ hồi phục của $E$.
+Bằng cách vẽ biểu đồ Hệ số Hồi phục (Recovery Rate), chúng tôi có thể đưa ra khuyến nghị cụ thể: Để cứu một mạng lưới đang sụp đổ, việc thiết lập một đường bay dài kết nối hai châu lục (Long-range link) hiệu quả gấp bao nhiêu lần so với việc tăng cường các chuyến bay ngắn trong khu vực? Kết quả này có ý nghĩa quan trọng đối với các liên minh hàng không (như Star Alliance, SkyTeam) trong việc lập kế hoạch dự phòng khủng hoảng.
+6. Kết luận và Ý nghĩa Thực tiễn
+Báo cáo mở rộng này, thông qua việc chuyển dịch sang mô hình đồ thị có hướng và áp dụng các phương pháp phân tích sâu về sự sai biệt lộ trình và động lực học quốc tế/nội địa, hứa hẹn mang lại những hiểu biết sắc bén hơn về cấu trúc của Mạng lưới Viễn thông Hàng không.
+Việc minh bạch hóa các công thức và lý do lựa chọn chỉ số không chỉ đáp ứng yêu cầu học thuật mà còn đảm bảo tính lặp lại (reproducibility) của nghiên cứu. Đặc biệt, sự phân công nhiệm vụ rõ ràng giữa ba thành viên—từ xử lý dữ liệu, mô phỏng thuật toán đến phân tích trực quan—sẽ đảm bảo dự án được thực hiện một cách đồng bộ và hiệu quả.
+Kết quả của nghiên cứu này sẽ vượt xa các kết luận tĩnh của báo cáo trước.1 Thay vì chỉ khẳng định mạng lưới "dễ bị tổn thương", chúng tôi sẽ chỉ ra chính xác nơi tổn thương nằm (ở tính bất đối xứng của các luồng bay), khi nào sự thay đổi lộ trình trở nên quá tải, và làm thế nào các can thiệp tối thiểu (thêm tuyến) có thể ngăn chặn sự sụp đổ hệ thống. Đây là bước tiến từ phân tích mô tả sang phân tích quy phạm (prescriptive analysis) trong khoa học mạng lưới.
+Nguồn trích dẫn
+TECHNICAL-REPORT.docx

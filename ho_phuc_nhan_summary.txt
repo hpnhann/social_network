@@ -1,0 +1,36 @@
+
+================================================================================
+HỒ PHÚC NHÂN (22520995) - SUMMARY REPORT
+================================================================================
+
+1. GRAPH STRUCTURE
+   - Nodes: 7,698
+   - Edges: 36,907
+   - Graph Type: Directed
+   - Density: 0.000623
+
+2. EDGE CLASSIFICATION
+   - Internal (Domestic): 17,433 (47.23%)
+   - International: 19,474 (52.77%)
+   - Unknown: 0
+
+3. CONNECTIVITY
+   - Weakly Connected Components: 4491
+   - Strongly Connected Components: 4532
+   - Largest WCC Size: 3,188 (41.4%)
+   - Largest SCC Size: 3,147 (40.9%)
+
+4. SAMPLE PAIRS FOR ROUTES DIFF
+   - Total Pairs Generated: 50
+   - Criteria: Different countries, min distance 2000km, path exists
+
+5. MEMORY OPTIMIZATION
+   - Sparse Matrix Shape: 7,698 × 7,698
+   - Memory Saved: 451.69 MB (99.91%)
+
+OUTPUT FILES:
+   - airline_directed_graph.pkl (Graph object)
+   - sample_pairs_routes_diff.pkl (Sample pairs)
+   - ho_phuc_nhan_summary.txt (This report)
+
+================================================================================
